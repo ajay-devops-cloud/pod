@@ -1,0 +1,19 @@
+apiVersion: Networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-network-NetworkPolicy
+spec:
+  podSelector:
+    matchLabels:   
+    type: app-nginx
+  PolicyTypes:
+   -Ingress
+  Ingress:
+    -from:
+       podSelector:
+         matchLabels: 
+           type: app-firfox
+            
+
+
+   

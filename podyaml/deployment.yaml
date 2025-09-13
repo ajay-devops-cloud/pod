@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-deployment
+spec:
+  replicas: 3
+  Selector:
+    matchLabels:
+      app: myapp
+  strategy:
+    type: RollingUpdate    
+template:
+  metadata:
+    labels: 
+      app: myapp
+  containers:
+  - image: nginx
+    name: containers
+    ports: 
+      - containerPort: 80
+  
+    

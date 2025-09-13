@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-app-pod
+spec:
+  containers:
+    - name: my-container
+      image: nginx
+      volumeMounts:
+        - name: azure-volume
+          mountPath: /mnt/azure
+  volumes:
+    - name: azure-volume
+      persistentVolumeClaim:
+        claimName: my-pvc
